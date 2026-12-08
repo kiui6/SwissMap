@@ -1,10 +1,17 @@
 # Swiss Map
-Performant and tested implementation of a swiss table flat hash map.
+![C++ Standard](https://img.shields.io/badge/C%2B%2B-20-blue)
+![License](https://img.shields.io/badge/License-MIT-green)
+
+## Introduction
+Performant and tested implementation of a swiss table flat hash map built using C++20 with SIMD (SSE2, NEON) acceleration.
 
 ## Performance
 Benchmark Results (ki::swiss_map vs std::unordered_map)
 
-Hardware: Ryzen 5 2600 (L1: 93KB, L2: 512KB, L3: 16MB)
+Hardware: Ryzen 5 2600 (L1: 93KB, L2: 512KB, L3: 16MB) \
+Compiler: Clang 21 \
+Arguments: -O3 
+
 
 | **Size** | **Container**        | **Insert (ns)** | **Find (ns)** | **Iterate (ns)** | **Delete (ns)** | **Live Memory (bytes)** |
 |----------|----------------------|----------------|---------------|------------------|----------------|-------------------------|
@@ -74,7 +81,7 @@ map.Emplace(5, "Fizz");
 map.Emplace(9283, "Buzz");
 
 for (auto* it : map) {
-  printf("%s\n", it->second);
+  printf("%s\n", it->second.c_str());
 };
 ```
 
@@ -89,7 +96,7 @@ map.Emplace(5, "Fizz");
 map.Emplace(9283, "Buzz");
 
 map.Erase(42); // Removes "Test"
-auto* it = map.begin(); // Points to "Fizz"
+auto it = map.begin(); // Points to "Fizz"
 it = map.Erase(it); // Removes "Fizz" and returns iterator pointing to "Buzz"
 it = map.Erase(it); // Removes "Buzz" and returns iterator pointing to map.end()
 ```
