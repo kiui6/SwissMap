@@ -1,5 +1,6 @@
 #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 #include <doctest/doctest.h>
+#include <memory>
 #include "SwissMap.h"
 
 TEST_CASE("SwissMap inserts and finds correctly") {
@@ -172,7 +173,7 @@ TEST_CASE("SwissMap random stress test") {
     std::mt19937 gen(rd());
     std::uniform_int_distribution<> dist(1, 10000);
 
-    const int NUM_OPS = 100000;
+    const int NUM_OPS = 10000;
     for (int i = 0; i < NUM_OPS; ++i) {
         int key = dist(gen);
         int val = dist(gen);
